@@ -1,5 +1,4 @@
-import json
-import csv
+import csv, json
 from datetime import datetime
 
 def cargar_compras(ruta):
@@ -44,3 +43,60 @@ def cargar_compras(ruta):
         return []
     print(f"Se cargaron {len(compras_validas)} registros válidos.")
     return compras_validas
+
+def estadisticas(data):
+    total_ingresos = 0
+    ingresos_por_producto = {}
+    compras_por_cliente = {}
+    for compra in data:
+        ingreso = compra['cantidad'] * compra['precio_unitario']
+        total_ingresos = total_ingresos + ingreso
+        producto = compra['producto']
+        if producto in ingresos_por_producto:
+            ingresos_por_producto[producto] = ingresos_por_producto[producto] + ingreso
+        else:
+            ingresos_por_producto[producto] = ingreso
+        cliente = compra['cliente']
+        if cliente in compras_por_cliente:
+            compras_por_cliente[cliente] = compras_por_cliente[cliente] + compra['cantidad']
+        else:
+            compras_por_cliente[cliente] = compra['cantidad']
+    top_producto = ""
+    mayor_ingreso = 0
+    for producto in ingresos_por_producto:
+        if ingresos_por_producto[producto] > mayor_ingreso:
+            mayor_ingreso = ingresos_por_producto[producto]
+            top_producto = producto
+    if total_ingresos > 6000000:
+        bono = True
+    else:
+        bono = False
+    resultado = {
+        'total_ingresos': total_ingresos,
+        'top_producto_por_ingresos': top_producto,
+        'compras_por_cliente': compras_por_cliente,
+        'bono': bono
+    }
+    return resultado
+
+def generar_reporte(resumen, ruta_salida):
+    """
+    Genera un reporte en formato JSON con los resultados.
+    Si bono == True, añade mensaje de descuento corporativo.
+    """
+    reporte = {
+        'fecha_reporte': datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
+        'total_ingresos': resumen['total_ingresos'],
+        'top_producto_por_ingresos': resumen['top_producto_por_ingresos'],
+        'compras_por_cliente': resumen['compras_por_cliente'],
+        'bono_aplicable': resumen['bono']
+    }
+    if resumen['bono'] == True:
+        reporte['mensaje_bono'] = "Umbral superado, aplicar descuento corporativo 5% en próxima compra"
+    try:
+        archivo = open(ruta_salida, 'w', encoding='utf-8')
+        json.dump(reporte, archivo, indent=2, ensure_ascii=False)
+        archivo.close()
+        print(f"Reporte guardado en: {ruta_salida}")
+    except:
+        print("Error al guardar el reporte")
