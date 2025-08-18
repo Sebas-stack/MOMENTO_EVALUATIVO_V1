@@ -1,3 +1,4 @@
+
 import csv, json
 from datetime import datetime
 
@@ -77,6 +78,7 @@ def estadisticas(data):
         'compras_por_cliente': compras_por_cliente,
         'bono': bono
     }
+
     return resultado
 
 def generar_reporte(resumen, ruta_salida):
@@ -100,3 +102,5 @@ def generar_reporte(resumen, ruta_salida):
         print(f"Reporte guardado en: {ruta_salida}")
     except:
         print("Error al guardar el reporte")
+    return resultado 
+
