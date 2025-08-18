@@ -1,0 +1,10 @@
+cliente,fecha,producto,cantidad,precio_unitario
+A,2025-07-01,laptop,1,3500000
+B,2025-07-02,mouse,3,45000
+C,2025-07-03,monitor,-2,780000
+D,2025-07-04,teclado,1,0
+E,2025-07-05,teclado,abc,120000
+F,2025-07-06,teclado,1,120000
+G,2025-07-07,teclado,1,120000
+H,2025-07-08,teclado,1,120000
+I,2025-07-32,teclado,1,120000
