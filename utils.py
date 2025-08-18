@@ -1,3 +1,4 @@
+import json
 import csv
 from datetime import datetime
 
@@ -43,38 +44,3 @@ def cargar_compras(ruta):
         return []
     print(f"Se cargaron {len(compras_validas)} registros válidos.")
     return compras_validas
-
-def estadisticas(data):
-    total_ingresos = 0
-    ingresos_por_producto = {}
-    compras_por_cliente = {}
-    for compra in data:
-        ingreso = compra['cantidad'] * compra['precio_unitario']
-        total_ingresos = total_ingresos + ingreso
-        producto = compra['producto']
-        if producto in ingresos_por_producto:
-            ingresos_por_producto[producto] = ingresos_por_producto[producto] + ingreso
-        else:
-            ingresos_por_producto[producto] = ingreso
-        cliente = compra['cliente']
-        if cliente in compras_por_cliente:
-            compras_por_cliente[cliente] = compras_por_cliente[cliente] + compra['cantidad']
-        else:
-            compras_por_cliente[cliente] = compra['cantidad']
-    top_producto = ""
-    mayor_ingreso = 0
-    for producto in ingresos_por_producto:
-        if ingresos_por_producto[producto] > mayor_ingreso:
-            mayor_ingreso = ingresos_por_producto[producto]
-            top_producto = producto
-    if total_ingresos > 6000000:
-        bono = True
-    else:
-        bono = False
-    resultado = {
-        'total_ingresos': total_ingresos,
-        'top_producto_por_ingresos': top_producto,
-        'compras_por_cliente': compras_por_cliente,
-        'bono': bono
-    }
-    return resultado 
