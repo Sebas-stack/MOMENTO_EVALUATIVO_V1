@@ -1,24 +1,47 @@
 import json
+import csv
 from datetime import datetime
 
-def generar_reporte(resumen, ruta_salida):
-    """
-    Genera un reporte en formato JSON con los resultados.
-    Si bono == True, añade mensaje de descuento corporativo.
-    """
-    reporte = {
-        'fecha_reporte': datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
-        'total_ingresos': resumen['total_ingresos'],
-        'top_producto_por_ingresos': resumen['top_producto_por_ingresos'],
-        'compras_por_cliente': resumen['compras_por_cliente'],
-        'bono_aplicable': resumen['bono']
-    }
-    if resumen['bono'] == True:
-        reporte['mensaje_bono'] = "Umbral superado, aplicar descuento corporativo 5% en próxima compra"
+def cargar_compras(ruta):
+    compras_validas = []
     try:
-        archivo = open(ruta_salida, 'w', encoding='utf-8')
-        json.dump(reporte, archivo, indent=2, ensure_ascii=False)
+        archivo = open(ruta, 'r', encoding='utf-8')
+        lector = csv.DictReader(archivo)
+        for fila in lector:
+            fecha = fila['fecha']
+            try:
+                datetime.strptime(fecha, '%Y-%m-%d')
+            except:
+                print(f"Fecha inválida: {fecha}. Fila ignorada.")
+                continue
+            try:
+                cantidad = float(fila['cantidad'])
+                if cantidad <= 0:
+                    print(f"Cantidad inválida: {cantidad}. Fila ignorada.")
+                    continue
+            except:
+                print(f"Cantidad no es número: {fila['cantidad']}. Fila ignorada.")
+                continue
+            try:
+                precio_unitario = float(fila['precio_unitario'])
+                if precio_unitario <= 0:
+                    print(f"Precio inválido: {precio_unitario}. Fila ignorada.")
+                    continue
+            except:
+                print(f"Precio no es número: {fila['precio_unitario']}. Fila ignorada.")
+                continue
+            compra = {
+                'fecha': fecha,
+                'cliente': fila['cliente'],
+                'producto': fila['producto'],
+                'cantidad': cantidad,
+                'precio_unitario': precio_unitario
+            }
+            compras_validas.append(compra)
         archivo.close()
-        print(f"Reporte guardado en: {ruta_salida}")
     except:
-        print("Error al guardar el reporte")
+        print(f"Error al leer el archivo {ruta}")
+        return []
+    print(f"Se cargaron {len(compras_validas)} registros válidos.")
+    return compras_validas
+
