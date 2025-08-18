@@ -1,4 +1,3 @@
-
 import csv, json
 from datetime import datetime
 
@@ -78,7 +77,6 @@ def estadisticas(data):
         'compras_por_cliente': compras_por_cliente,
         'bono': bono
     }
-
     return resultado
 
 def generar_reporte(resumen, ruta_salida):
@@ -102,5 +100,49 @@ def generar_reporte(resumen, ruta_salida):
         print(f"Reporte guardado en: {ruta_salida}")
     except:
         print("Error al guardar el reporte")
-    return resultado 
 
+def main():
+    """
+    Función principal que ejecuta todo el proceso.
+    """
+    print("INICIANDO ANÁLISIS DE COMPRAS")
+    print("=" * 40)
+    
+    # 1. Cargar datos
+    print("Cargando datos...")
+    compras = cargar_compras('data/compras.csv')
+    
+    if len(compras) == 0:
+        print("No se pudieron cargar datos válidos.")
+        return
+    
+    # 2. Calcular estadísticas
+    print("Calculando estadísticas...")
+    resumen = estadisticas(compras)
+    
+    # 3. Generar reporte JSON
+    print("Generando reporte...")
+    generar_reporte(resumen, 'reporte.json')
+    
+    # 4. Mostrar resumen en consola
+    print("\n" + "=" * 40)
+    print("RESUMEN DE ESTADÍSTICAS")
+    print("=" * 40)
+    
+    print(f"Total de ingresos: ${resumen['total_ingresos']:,.0f}")
+    print(f"Producto top: {resumen['top_producto_por_ingresos']}")
+    
+    print("\nCompras por cliente:")
+    for cliente in resumen['compras_por_cliente']:
+        cantidad = resumen['compras_por_cliente'][cliente]
+        print(f"  {cliente}: {cantidad} items")
+
+    if resumen['bono'] == True:
+        print("\nBONO: SÍ - Umbral superado")
+    else:
+        print("\nBONO: NO - Umbral no alcanzado")
+    
+    print("\nProceso completado!")
+
+if __name__ == "__main__":
+    main()
