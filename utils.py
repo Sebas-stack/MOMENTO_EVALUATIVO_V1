@@ -44,4 +44,3 @@ def cargar_compras(ruta):
         return []
     print(f"Se cargaron {len(compras_validas)} registros válidos.")
     return compras_validas
-
