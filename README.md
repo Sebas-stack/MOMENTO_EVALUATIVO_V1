@@ -30,7 +30,7 @@ El flujo de trabajo incluye prácticas de **colaboración en GitHub**, como issu
    ```
 2. Ejecuta el programa principal:
    ```bash
-   python main.py
+   py main.py
    ```
    Esto procesará el archivo `data/compras.csv`, generará el reporte y mostrará el resumen en consola.
 
@@ -38,7 +38,7 @@ El flujo de trabajo incluye prácticas de **colaboración en GitHub**, como issu
 1. Ubícate en la carpeta donde está el archivo de test.
 2. Ejecuta el archivo de test directamente:
    ```bash
-   python test_utils.py
+   py test_utils.py
    ```
    Esto mostrará en consola los resultados de las pruebas para las funciones principales.
 
@@ -97,5 +97,6 @@ El flujo de trabajo sigue el modelo Trunk-based con rama de desarrollo:
 - Se generó un conflicto en `utils.py` al editar el mismo bloque desde dos ramas diferentes.
 - El conflicto fue resuelto con un merge commit claro describiendo la decisión tomada.
 - Registro de uso de IA (cuando se usó) está en `docs/bitacora-IA.md`.
+
 
 ---
