@@ -3,12 +3,11 @@ import os
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 from utils import cargar_compras, estadisticas
 
-# Test para cargar_compras
 print('--- Test cargar_compras ---')
 
 def test_cargar_compras():
     # Usar archivo existente en data/
-    ruta = 'data/compras_test.csv'
+    ruta = '../../data/compras_test.csv'
     compras = cargar_compras(ruta)
     print('Registros válidos:', len(compras))
     for compra in compras:
@@ -16,7 +15,6 @@ def test_cargar_compras():
 
 test_cargar_compras()
 
-# Test para estadisticas
 print('\n--- Test estadisticas ---')
 
 def test_estadisticas():
